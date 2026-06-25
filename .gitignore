@@ -1,0 +1,5 @@
+# machine-specific
+.DS_Store
+*.swp
+*.swo
+*~
