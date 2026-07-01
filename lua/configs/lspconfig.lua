@@ -48,6 +48,24 @@ function M.setup()
   vim.lsp.config("html", {})
   vim.lsp.config("cssls", {})
   vim.lsp.config("jsonls", {})
+  vim.lsp.config("intelephense", {
+    handlers = {
+      ["textDocument/publishDiagnostics"] = function() end,
+    },
+    init_options = {
+      storagePath = vim.fn.stdpath("cache") .. "/intelephense",
+    },
+    settings = {
+      intelephense = {
+        diagnostics = {
+          enable = false,
+        },
+        telemetry = {
+          enabled = false,
+        },
+      },
+    },
+  })
 
   vim.lsp.enable({
     "gopls",
@@ -58,6 +76,7 @@ function M.setup()
     "html",
     "cssls",
     "jsonls",
+    "intelephense",
   })
 end
 

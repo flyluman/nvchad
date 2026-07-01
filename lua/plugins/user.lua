@@ -59,6 +59,37 @@ return {
     end,
   },
 
+  -- Debug adapter
+  {
+    "mfussenegger/nvim-dap",
+    keys = {
+      { "<leader>dc", function() require("dap").continue() end, desc = "DAP continue" },
+      { "<leader>db", function() require("dap").toggle_breakpoint() end, desc = "DAP breakpoint" },
+      { "<leader>di", function() require("dap").step_into() end, desc = "DAP step into" },
+      { "<leader>do", function() require("dap").step_over() end, desc = "DAP step over" },
+      { "<leader>dO", function() require("dap").step_out() end, desc = "DAP step out" },
+      { "<leader>dr", function() require("dap").repl.open() end, desc = "DAP REPL" },
+    },
+    config = function()
+      local dap = require "dap"
+      local php_debug_adapter = vim.fn.stdpath "data" .. "/mason/bin/php-debug-adapter"
+
+      dap.adapters.php = {
+        type = "executable",
+        command = php_debug_adapter,
+      }
+
+      dap.configurations.php = {
+        {
+          type = "php",
+          request = "launch",
+          name = "Listen for Xdebug",
+          port = 9003,
+        },
+      }
+    end,
+  },
+
   -- Comment toggling
   {
     "numToStr/Comment.nvim",
