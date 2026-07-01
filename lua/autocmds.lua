@@ -17,7 +17,7 @@ vim.api.nvim_create_autocmd("FileType", {
 -- Makefile: real tabs
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup,
-  pattern = { "make", "Makefile" },
+  pattern = "make",
   callback = function()
     vim.bo.expandtab = false
   end,
@@ -26,7 +26,7 @@ vim.api.nvim_create_autocmd("FileType", {
 -- YAML: 2-space indent
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup,
-  pattern = { "yaml", "yml" },
+  pattern = { "yaml", "yaml.docker-compose", "yaml.gitlab", "yaml.helm-values" },
   callback = function()
     vim.bo.tabstop = 2
     vim.bo.softtabstop = 2

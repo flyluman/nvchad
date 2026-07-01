@@ -5,10 +5,4 @@ M.base46 = {
   theme = "onedark",
 }
 
-M.ui = {
-  tabufline = {
-    lazyload = false,
-  },
-}
-
 return M

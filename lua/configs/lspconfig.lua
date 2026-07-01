@@ -1,56 +1,64 @@
-require("nvchad.configs.lspconfig").defaults()
+local M = {}
 
--- Go
-vim.lsp.config("gopls", {
-  settings = {
-    gopls = {
-      analyses = {
-        unusedparams = true,
-        shadow = true,
-        nilness = true,
-        unusedwrite = true,
-      },
-      staticcheck = true,
-      gofumpt = true,
-      hints = {
-        assignVariableTypes = true,
-        compositeLiteralFields = true,
-        compositeLiteralTypes = true,
-        constantValues = true,
-        functionTypeParameters = true,
-        parameterNames = true,
-        rangeVariableTypes = true,
-      },
-    },
-  },
-})
-
--- Docker
-vim.lsp.config("dockerls", {})
-vim.lsp.config("docker_compose_language_service", {})
-vim.lsp.config("yamlls", {
-  settings = {
-    yaml = {
-      schemas = {
-        ["https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema.json"] = "docker-compose*.{yml,yaml}",
-        ["https://raw.githubusercontent.com/OAI/OpenAPI-Specification/main/schemas/v3.0/schema.json"] = "openapi*.{yml,yaml}",
+function M.setup()
+  -- Go
+  vim.lsp.config("gopls", {
+    settings = {
+      gopls = {
+        analyses = {
+          unusedparams = true,
+          shadow = true,
+          nilness = true,
+          unusedwrite = true,
+        },
+        staticcheck = true,
+        gofumpt = true,
+        hints = {
+          assignVariableTypes = true,
+          compositeLiteralFields = true,
+          compositeLiteralTypes = true,
+          constantValues = true,
+          functionTypeParameters = true,
+          parameterNames = true,
+          rangeVariableTypes = true,
+        },
       },
     },
-  },
-})
+  })
 
--- General
-vim.lsp.config("bashls", {})
-vim.lsp.config("html", {})
-vim.lsp.config("cssls", {})
+  -- Docker
+  vim.lsp.config("dockerls", {})
+  vim.lsp.config("docker_compose_language_service", {})
+  vim.lsp.config("yamlls", {
+    filetypes = { "yaml", "yaml.gitlab", "yaml.helm-values" },
+    settings = {
+      yaml = {
+        schemaStore = {
+          enable = false,
+        },
+        schemas = {
+          ["https://json.schemastore.org/openapi-3.0.json"] = "openapi*.{yml,yaml}",
+        },
+      },
+    },
+  })
 
--- Enable all
-vim.lsp.enable({
-  "gopls",
-  "dockerls",
-  "docker_compose_language_service",
-  "yamlls",
-  "bashls",
-  "html",
-  "cssls",
-})
+  -- General
+  vim.lsp.config("bashls", {})
+  vim.lsp.config("html", {})
+  vim.lsp.config("cssls", {})
+  vim.lsp.config("jsonls", {})
+
+  vim.lsp.enable({
+    "gopls",
+    "dockerls",
+    "docker_compose_language_service",
+    "yamlls",
+    "bashls",
+    "html",
+    "cssls",
+    "jsonls",
+  })
+end
+
+return M

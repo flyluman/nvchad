@@ -28,7 +28,6 @@ dofile(vim.g.base46_cache .. "statusline")
 
 require "options"
 require "autocmds"
-require "configs.lspconfig"
 
 vim.schedule(function()
   require "mappings"

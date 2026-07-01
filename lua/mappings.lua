@@ -35,13 +35,6 @@ map("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
 map("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
 map("n", "<leader>dl", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 
--- Git
-map("n", "<leader>gs", "<cmd>Git<CR>", { desc = "Git status" })
-map("n", "<leader>gb", "<cmd>Git blame<CR>", { desc = "Git blame" })
-map("n", "<leader>gd", "<cmd>Gdiffsplit<CR>", { desc = "Git diff" })
-map("n", "<leader>gl", "<cmd>Git log<CR>", { desc = "Git log" })
-map("n", "<leader>gp", "<cmd>Git push<CR>", { desc = "Git push" })
-
 -- Makefile
 map("n", "<leader>mm", "<cmd>make<CR>", { desc = "Run make" })
 map("n", "<leader>mc", "<cmd>make clean<CR>", { desc = "Run make clean" })

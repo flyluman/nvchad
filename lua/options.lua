@@ -2,13 +2,9 @@ require "nvchad.options"
 
 local o = vim.o
 local wo = vim.wo
-local bo = vim.bo
 
 -- line numbers
 wo.number = true
-
--- large file highlighting (0 = no limit)
-vim.treesitter.max_file_size = 0
 
 -- tab defaults (4 spaces)
 o.tabstop = 4

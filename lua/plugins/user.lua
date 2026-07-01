@@ -1,4 +1,13 @@
 return {
+  -- LSP
+  {
+    "neovim/nvim-lspconfig",
+    config = function()
+      require("nvchad.configs.lspconfig").defaults()
+      require("configs.lspconfig").setup()
+    end,
+  },
+
   -- Go tooling
   {
     "ray-x/go.nvim",
@@ -11,6 +20,8 @@ return {
   -- Floating terminal
   {
     "akinsho/toggleterm.nvim",
+    keys = { [[<C-\>]] },
+    cmd = { "ToggleTerm", "TermExec" },
     opts = {
       open_mapping = [[<C-\>]],
       direction = "float",
@@ -21,6 +32,7 @@ return {
   -- Project management
   {
     "ahmedkhalf/project.nvim",
+    event = "VeryLazy",
     config = function()
       require("project_nvim").setup({
         detection_methods = { "pattern" },
@@ -32,6 +44,7 @@ return {
   -- Test runner
   {
     "nvim-neotest/neotest",
+    cmd = "Neotest",
     dependencies = {
       "nvim-neotest/nvim-nio",
       "nvim-lua/plenary.nvim",
@@ -49,6 +62,10 @@ return {
   -- Comment toggling
   {
     "numToStr/Comment.nvim",
+    keys = {
+      { "gc", mode = { "n", "v" } },
+      { "gb", mode = { "n", "v" } },
+    },
     config = function()
       require("Comment").setup()
     end,
@@ -70,6 +87,8 @@ return {
   -- TODO highlight
   {
     "folke/todo-comments.nvim",
+    event = { "BufReadPost", "BufNewFile" },
+    cmd = { "TodoQuickFix", "TodoLocList", "TodoTelescope" },
     dependencies = { "nvim-lua/plenary.nvim" },
     opts = {},
   },
@@ -77,19 +96,25 @@ return {
   -- Formatters by filetype
   {
     "stevearc/conform.nvim",
+    event = "BufWritePre",
+    cmd = "ConformInfo",
     opts = {
       formatters_by_ft = {
         go = { "gofumpt", "goimports-reviser" },
-        dockerfile = { "dockerfmt" },
-        yaml = { "yamlfix" },
         lua = { "stylua" },
         json = { "fixjson" },
         make = { "checkmake" },
       },
-      format_on_save = {
-        timeout_ms = 500,
-        lsp_fallback = true,
-      },
+      format_on_save = function(bufnr)
+        local ft = vim.bo[bufnr].filetype
+        local enabled = { go = true, lua = true, json = true, make = true }
+
+        if not enabled[ft] then
+          return
+        end
+
+        return { timeout_ms = 500, lsp_format = "fallback" }
+      end,
     },
   },
 }
